@@ -53,6 +53,9 @@ a{color:inherit;}
   /* backdrop-filter: blur(5px); */
   transition: all .3s ease-in-out;
 }
+.video_play_icon {
+
+}
 .overlay.visible { visibility: visible; opacity: 1; }
 .scroll-nane {overflow: hidden;}
 header {padding-bottom: 78px;padding-top: 30px;}
@@ -511,7 +514,7 @@ footer .container .phone {justify-self: end;}
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: bottom;
+  /* object-position: bottom; */
 }
 .foto_slider_on_main .btn_prev,.foto_slider_on_main .btn_next {
   position: absolute;
@@ -693,6 +696,35 @@ img.attachment-post-thumbnail {display: block;margin: 0 auto 30px;}
   display: none;
   visibility: hidden;
   opacity: 0;
+}
+.foto_slider_item video,
+.gallery_item video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  pointer-events: none;
+}
+.gallery_item,
+.foto_slider_item {
+  position: relative;
+}
+.gallery_item:has(video)::before,
+.foto_slider_item:has(video)::before {
+  position: absolute;
+  content: '';
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-top: 34px solid transparent;
+  border-bottom: 34px solid transparent;
+  border-left: 53px solid #fff;
+  transition: border-left-color .3s ease-in-out;
+  pointer-events: none;
+}
+.gallery_item:has(video):hover::before,
+.foto_slider_item:has(video):hover::before {
+  border-left-color: #ccc;
 }
 .gallery_item_visible {visibility: visible;opacity: 1;}
 .gallery_item a {display: block;width: 100%;height: 100%;}

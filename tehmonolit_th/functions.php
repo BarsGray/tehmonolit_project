@@ -23,7 +23,13 @@ function show_foto_slider() {
     $count = 0;
     foreach(get_field('foto_gallery', 17) as $item) {
       if ($count >= 10) break;
-      $slides .= "<div class='foto_slider_item swiper-slide'><a href='".$item['url']."' data-fancybox='gallery'><img src='".$item['url']."' alt='".$item['alt']."'></a></div>";
+      $url = $item['url'];
+      $alt = $item['alt'] ?? '';
+      $mime_type = $item['mime_type'] ?? '';
+      if (strpos($mime_type, 'video/') === 0)
+        $slides .= "<div class='foto_slider_item swiper-slide'><a href='".esc_url($url)."' data-fancybox='gallery'><video muted playsinline preload='metadata'><source src='".esc_url($url)."' type='".esc_attr($mime_type)."'></video></a></div>";
+      else
+        $slides .= "<div class='foto_slider_item swiper-slide'><a href='".esc_url($url)."' data-fancybox='gallery'><img src='".esc_url($url)."' alt='".esc_attr($alt)."'></a></div>";
       $count++;
     }
   }
@@ -92,19 +98,28 @@ function show_contacts() {
     </div>
   <?php endif; ?>
 <?php }
-
 function show_gallery() {
   $foto_gallery = get_field('foto_gallery');
-	if ($foto_gallery): ?>
+  if ($foto_gallery): ?>
     <div class="gallery">
-      <?php foreach($foto_gallery as $item): ?>
-        <div class="gallery_item"><a data-fancybox="gallery" href="<?php echo $item['url']; ?>"><img src="<?php echo $item['sizes']['custom-gallery-thumb_5_3']; ?>" alt="<?php echo $item['alt']; ?>"></a></div>
+      <?php foreach ($foto_gallery as $item):
+        $url = $item['url'];
+        $alt = $item['alt'] ?? '';
+        $mime_type = $item['mime_type'] ?? '';
+      ?>
+        <div class="gallery_item">
+          <?php if (strpos($mime_type, 'video/') === 0): ?>
+            <a data-fancybox="gallery" href="<?php echo esc_url($url); ?>"><video muted playsinline preload="metadata"><source src="<?php echo esc_url($url); ?>" type="<?php echo esc_attr($mime_type); ?>"></video></a>
+          <?php else: ?>
+            <a data-fancybox="gallery" href="<?php echo esc_url($url); ?>"><img src="<?php echo esc_url($item['sizes']['custom-gallery-thumb_5_3'] ?? $url); ?>" alt="<?php echo esc_attr($alt); ?>"></a>
+          <?php endif; ?>
+        </div>
       <?php endforeach; ?>
+
       <a href="#" class="gallery_btn">Загрузить ещё</a>
     </div>
-<?php endif;
+  <?php endif;
 }
-
 function show_avtopark_item ($value = '') {
   $isSingle       = $value === 'single';
   $isSlider       = $value === 'slider';
